@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Craft</title>
+  <style>
+    /* ====== GLOBAL STYLES ====== */
+    * {
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f5f9ff 0%, #e8f4fd 100%);
+      color: #333;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+    body.dark {
+      background: linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 100%);
+      color: #f0f0f0;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #4CAF50, #2E8B57);
+      color: white;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(76, 175, 80, 0.3);
+    }
+    
+    header h1 {
+      margin: 0 0 1rem 0;
+      font-size: 2.2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    
+    nav a {
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a:hover {
+      background: rgba(255,215,0,0.3);
+      color: #333;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+    }
+    
+    nav a.active {
+      background: rgba(255,215,0,0.5);
+      color: #333;
+    }
+    
+    /* Dark mode toggle button */
+    #darkToggle {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+    
+    #darkToggle:hover {
+      background: rgba(255,215,0,0.3);
+      color: #333;
+    }
+    
+    /* Audio Controls */
+    .audio-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #4CAF50, #2E8B57);
+      padding: 15px;
+      border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(76,175,80,0.4);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .audio-controls:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(76,175,80,0.5);
+    }
+    
+    #soundToggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: white;
+      padding: 5px;
+    }
+    
+    #soundToggle.muted {
+      opacity: 0.5;
+    }
+    
+    /* Sections */
+    section {
+      padding: 60px 30px;
+      max-width: 1000px;
+      margin: 0 auto 40px auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      scroll-margin-top: 120px;
+    }
+    
+    body.dark section {
+      background: rgba(42,42,42,0.95);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    
+    h2 {
+      color: #2E8B57;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-align: center;
+      position: relative;
+    }
+    
+    body.dark h2 {
+      color: #90EE90;
+    }
+    
+    h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #4CAF50, #90EE90);
+      margin: 15px auto;
+      border-radius: 2px;
+    }
+    
+    h3 {
+      color: #4CAF50;
+      font-size: 1.5rem;
+      margin: 30px 0 20px 0;
+    }
+    
+    body.dark h3 {
+      color: #90EE90;
+    }
+    
+    /* Code Blocks */
+    pre {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.7;
+      border-left: 5px solid #4CAF50;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+      margin: 20px 0;
+    }
+    
+    body.dark pre {
+      background: #2d2d2d;
+      border-left-color: #90EE90;
+      color: #f0f0f0;
+    }
+    
+    code {
+      background: #e9ecef;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    
+    body.dark code {
+      background: #444;
+      color: #f0f0f0;
+    }
+    
+    /* Buttons */
+    button {
+      background: linear-gradient(45deg, #4CAF50, #45a049);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px 8px 0 0;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+    }
+    
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(76,175,80,0.4);
+    }
+    
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .reset-btn {
+      background: linear-gradient(45deg, #FF9800, #F57C00);
+      margin-top: 15px;
+      width: 100%;
+    }
+    
+    /* Forms */
+    form {
+      max-width: 600px;
+      margin-top: 30px;
+    }
+    
+    form label {
+      display: block;
+      margin: 20px 0 8px 0;
+      font-weight: 600;
+      color: #2E8B57;
+    }
+    
+    body.dark form label {
+      color: #90EE90;
+    }
+    
+    form input, form textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    body.dark form input, 
+    body.dark form textarea {
+      background: #374151;
+      color: #f0f0f0;
+      border-color: #4b5568;
+    }
+    
+    form input:focus, form textarea:focus {
+      border-color: #4CAF50;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(76,175,80,0.1);
+      transform: translateY(-2px);
+    }
+    
+    /* Quiz Styling */
+    .quiz-group {
+      background: #f8f9ff;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 30px 0;
+      border: 2px solid #e3f2fd;
+    }
+    
+    body.dark .quiz-group {
+      background: #2d3748;
+      border-color: #4a5568;
+    }
+    
+    .quiz-result {
+      margin-top: 20px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .correct {
+      background: linear-gradient(45deg, #d4edda, #c8e6c9);
+      color: #155724;
+      border: 2px solid #4caf50;
+      animation: bounce 0.6s ease;
+    }
+    
+    .incorrect {
+      background: linear-gradient(45deg, #f8d7da, #f5c6cb);
+      color: #721c24;
+      border: 2px solid #f44336;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    
+    /* Roadmap */
+    .roadmap {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .roadmap li {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      margin: 20px 0;
+      padding: 20px;
+      border-left: 6px solid #4CAF50;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .roadmap li::before {
+      content: '✅';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+    }
+    
+    .roadmap li:hover {
+      transform: translateX(15px);
+      box-shadow: 0 10px 30px rgba(76,175,80,0.2);
+    }
+    
+    body.dark .roadmap li {
+      background: linear-gradient(135deg, #374151, #4b5563);
+      border-left-color: #90EE90;
+    }
+    
+    /* JS Section Links */
+    .js-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    
+    .js-link-card {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .js-link-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #2E8B57, #1b5e20);
+      color: white;
+      margin-top: 60px;
+    }
+    
+    footer a {
+      color: #FFD700;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    
+    footer a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+    
+    /* Form message */
+    #form-msg {
+      min-height: 60px;
+      margin-top: 20px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      nav { flex-direction: column; }
+      nav a { margin: 5px 0; }
+      section { margin: 10px; padding: 40px 20px; }
+      h2 { font-size: 2rem; }
+      .audio-controls { bottom: 10px; right: 10px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Audio Elements with Web Audio API fallback (Working!) -->
+  <audio id="clickSound" preload="auto"></audio>
+  <audio id="correctSound" preload="auto"></audio>
+  <audio id="wrongSound" preload="auto"></audio>
+  <audio id="successSound" preload="auto"></audio>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <header>
+    <h1>🌐 Web Craft</h1>
+    <nav>
+      <a href="#home">🏠 Home</a>
+      <a href="#html">📄 HTML</a>
+      <a href="#css">🎨 CSS</a>
+      <a href="#js">⚡ JavaScript</a>
+      <a href="#quiz">❓ Quiz</a>
+      <a href="#roadmap">🗺️ Roadmap</a>
+      <a href="#resources">📚 Resources</a>
+      <a href="#contact">✉️ Contact</a>
+    </nav>
+    <button id="darkToggle">🌙 Dark Mode</button>
+  </header>
+
+  <!-- Audio Controls -->
+  <div class="audio-controls">
+    <button id="soundToggle" title="Toggle Sound Effects">🔊</button>
+    <span style="color: white; font-size: 0.9rem;">Sound</span>
+  </div>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>🎉 Welcome to Web Craft!</h2>
+    <p style="font-size: 1.2rem; text-align: center; margin-bottom: 30px;">
+      Complete learning platform built with <strong>HTML • CSS • JavaScript</strong>
+    </p>
+    <div style="text-align: center;">
+      <p>✨ <strong>Features:</strong> Smooth Navigation • Dark Mode • Interactive Quiz • <strong>🎵 Audio Effects</strong></p>
+    </div>
+  </section>
+
+  <!-- HTML Section -->  <section id="html">
+    <h2>📄 HTML Fundamentals</h2>
+    <p>
+      <strong>HTML (HyperText Markup Language)</strong> is the foundation of web development. 
+      It structures content using <em>semantic tags</em> like headings, paragraphs, links, and images.
+    </p>
+    
+    <h3>Basic Document Structure</h3>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello World!&lt;/h1&gt;
+  &lt;p&gt;My first webpage&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    
+    <p style="text-align: center; font-size: 1.1rem;">
+      🔗 <a href="ps://www.w3schools.com/html/" target="_blank">Start HTML Tutorial →</a>
+    </p>
+  </section>
+
+  <!-- CSS Section -->
+  <section id="css">
+    <h2>🎨 CSS Styling Mastery</h2>
+    <p>
+      <strong>CSS (Cascading Style Sheets)</strong> transforms plain HTML into beautiful, responsive designs.
+    </p>
+    
+    <h3>CSS Box Model Example</h3>
+    <pre><code>/* Modern CSS Layout */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}</code></pre>
+    
+    <p style="text-align: center; font-size: 1.1rem;">
+      🔗 <a href="https://www.w3schools.com/css/" target="_blank">Master CSS Now →</a>
+    </p>
+  </section>
+
+  <!-- JavaScript Section -->
+  <section id="js">
+    <h2>⚡ JavaScript Resources</h2>
+    <p>Master JavaScript with these top resources:</p>
+    
+    <div class="js-links">
+      <a href="https://www.javascript.info/" target="_blank" class="js-link-card">
+        <h3>📚 JavaScript.info</h3>
+        <p>The Modern JavaScript Tutorial</p>
+      </a>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" class="js-link-card">
+        <h3>🔥 MDN JavaScript</h        <h3>📖 Eloquent JavaScript</h3>
+        <p>Free Interactive Book</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Quiz Section -->
+  <section id="quiz">
+    <h2>❓ Interactive Knowledge Test</h2>
+    
+    <div class="quiz-group" id="quiz-group1">
+      <h3>1️⃣ What tag creates the largest heading?</h3>
+      <button onclick="checkAnswer('h1', this, 'quiz-result1', 'quiz-group1')">🅰️ &lt;h1&gt;</button>
+      <button onclick="checkAnswer('p', this, 'quiz-result1', 'quiz-group1')">🅱️ &lt;p&gt;</button>
+      <button onclick="checkAnswer('div', this, 'quiz-result1', 'quiz-group1')">🅲️ &lt;div&gt;</button>
+      <p id="quiz-result1" class="quiz-result"></p>
+      <button class="reset-btn" onclick="resetQuizQuestion('quiz-group1')" style="display: none;">🔄 Reset Question</button>
+    </div>
+
+    <div class="quiz-group" id="quiz-group2">
+      <h3>2️⃣ Which CSS property changes text color?</h3>
+      <button onclick="checkAnswer('color', this, 'quiz-result2', 'quiz-group2')">🅰️ color</button>
+      <button onclick="checkAnswer('font-size', this, 'quiz-result2', 'quiz-group2')">🅱️ font-size</button>
+      <button onclick="checkAnswer('background', this, 'quiz-result2', 'quiz-group2')">🅲️ background</button>
+      <p id="quiz-result2" class="quiz-result"></p>
+      <button class="reset-btn" onclick="resetQuizQuestion('quiz-group2')" style="display: none;">🔄 Reset Question</button>
+    </div>
+
+    <div class="quiz-group" id="quiz-group3">
+      <h3>3️⃣ Which declares a variable in JavaScript?</h3>
+      <button onclick="checkAnswer('let', this, 'quiz-result3', 'quiz-group3')">🅰️ let</button>
+      <button onclick="checkAnswer('div', this, 'quiz-result3', 'quiz-group3')">🅱️ div</button>
+      <button onclick="checkAnswer('style', this, 'quiz-result3', 'quiz-group3')">🅲️ style</button>
+      <p id="quiz-result3" class="quiz-result"></p>
+      <button class="reset-btn" onclick="resetQuizQuestion('quiz-group3')" style="display: none;">🔄 Reset Question</button>
+    </div>
+
+    <button onclick="resetAllQuiz()" style="width: 100%; font-size: 1.1rem; margin-top: 30px;">🔄 Reset All Questions</button>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section id="roadmap">
+    <h2>🗺️ 12-Week Learning Roadmap</h2>
+    <ul class="roadmap">
+      <li><strong>Week 1-2:</strong> HTML5 (Semantic tags, Forms, Media)</li>
+      <li><strong>Week 3-4:</strong> CSS3 (Flexbox, Grid, Animations, Responsive)</li>
+      <li><strong>Week 5-6:</strong> JavaScript (DOM, Events, ES6+, Async)</li>
+      <li><strong>Week 7-8:</strong> Frameworks (React/Vue basics, Components)</li>
+      <li><strong>Week 9-10:</strong> Backend (Node.js, Express, APIs)</li>
+      <li><strong>Week 11-12:</strong> Databases (MongoDB/MySQL) + Deployment</li>
+    </ul>
+  </section>
+
+  <!-- Resources Section -->
+  <section id="resources">
+    <h2>📚 Best Free Resources</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+      <div style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 25px; border-radius: 15px; text-align: center;">
+        <h3>🔥 W3Schools</h3>
+        <p>Complete HTML/CSS/JS tutorials with live editor</p>
+        <a href="https://www.w3schools.com" target="_blank" style="display: inline-block; background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 25px; color: white; text-decoration: none; margin-top: 10px;">Start Now →</a>
+      </div>
+      <div style="background: linear-gradient(135deg, #f093fb, #f5576c); padding: 25px; border-radius: 15px; text-align: center;">
+        <h3>📖 MDN Docs</h3>
+        <p>Official Mozilla documentation</p>
+        <a href="https://developer.mozilla.org" target="_blank" style="display: inline-block; background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 25px; color: white; text-decoration: none; margin-top: 10px;">Visit MDN →</a>
+      </div>
+      <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); padding: 25px; border-radius: 15px; text-align: center;">
+        <h3>💻 freeCodeCamp</h3>
+        <p>300+ hours of free coding courses</p>
+        <a href="https://www.freecodecamp.org" target="_blank" style="display: inline-block; background: rgba(255,255,255,0.2); padding: 12px 24px; border-radius: 25px; color: white; text-decoration: none; margin-top: 10px;">Join freeCodeCamp →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>✉️ Get In Touch</h2>
+    <form id="contactForm">
+      <label for="userName"><strong>Your Name:</strong></label>
+      <input type="text" id="userName" required>
+      
+      <label for="userEmail"><strong>Email Address:</strong></label>
+      <input type="email" id="userEmail" required>
+      
+      <label for="userMessage"><strong>Message:</strong></label>
+      <textarea id="userMessage" rows="6" required 
+        placeholder="What would you like to learn next? Any questions?"></textarea>
+      
+      <button type="submit" style="width: 100%; font-size: 1.2rem; padding: 18px;">🚀 Send Message</button>
+    </form>
+    <p id="form-msg"></p>
+  </section>
+
+  <footer>
+    <p>&copy; Web Craft | Built with ❤️ for Future Developers</p>
+    <p><a href="#home">🏠 Back to Top</a> | <a href="#resources">📚 Resources</a></p>
+  </footer>
+
+  <!-- ====== FIXED JAVASCRIPT WITH WORKING AUDIO & DARK MODE ====== -->
+  <script>
+    // 🎵 Web Audio API Sound Generator (Works everywhere!)
+    class SoundManager {
+      constructor() {
+        this.isEnabled = true;
+        this.audioContext = null;
+        this.init();
+      }
+
+      init() {
+        try {
+          this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) {
+          console.log('Web Audio API not supported');
+        }
+      }
+
+      play(soundType) {
+        if (!this.isEnabled || !this.audioContext) return;
+
+        const now = this.audioContext.currentTime;
+        let osc, gain;
+
+        switch (soundType) {
+          case 'click':
+            osc = this.audioContext.createOscillator();
+            gain = this.audioContext.createGain();
+            osc.frequency.value = 800;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+            break;
+
+          case 'correct':
+            osc = this.audioContext.createOscillator();
+            gain = this.audioContext.createGain();
+            osc.frequency.setValueAtTime(523.25, now); // C5
+            osc.frequency.linearRampToValueAtTime(659.25, now + 0.2); // E5
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            break;
+
+          case 'wrong':
+            osc = this.audioContext.createOscillator();
+            gain = this.audioContext.createGain();
+            osc.frequency.value = 200;
+            osc.type = 'sawtooth';
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+            break;
+
+          case 'success':
+            // Success fanfare
+            osc = this.audioContext.createOscillator();
+            gain = this.audioContext.createGain();
+            osc.frequency.setValueAtTime(523.25, now); // C5
+            osc.frequency.linearRampToValueAtTime(659.25, now + 0.1); // E5
+            osc.frequency.linearRampToValueAtTime(784, now + 0.2); // G5
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            break;
+        }
+
+        if (osc && gain) {
+          osc.connect(gain);
+          gain.connect(this.audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      }
+
+      toggle() {
+        this.isEnabled = !this.isEnabled;
+        return this.isEnabled;
+      }
+    }
+
+    // Initialize Sound Manager
+    const soundManager = new SoundManager();
+
+    // 🔊 Sound Toggle
+    document.getElementById('soundToggle').addEventListener('click', function() {
+      const enabled = soundManager.toggle();
+      this.textContent = enabled ? '🔊' : '🔇';
+      this.classList.toggle('muted', !enabled);
+      this.title = enabled ? 'Toggle Sound Effects Off' : 'Toggle Sound Effects On';
+      
+      localStorage.setItem('soundEnabled', enabled);
+      soundManager.play('click');
+    });
+
+    // 🌙 Dark Mode Toggle
+    document.getElementById('darkToggle').addEventListener('click', function() {
+      soundManager.play('click');
+      document.body.classList.toggle('dark');
+      
+      if (document.body.classList.contains('dark')) {
+        this.textContent = '☀️ Light Mode';
+        localStorage.setItem('darkMode', 'true');
+      } else {
+        this.textContent = '🌙 Dark Mode';
+        localStorage.setItem('darkMode', 'false');
+      }
+    });
+
+    // Load saved preferences
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load theme
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark');
+        document.getElementById('darkToggle').textContent = '☀️ Light Mode';
+      }
+      
+      // Load sound setting
+      if (localStorage.getItem('soundEnabled') === 'false') {
+        soundManager.isEnabled = false;
+        const toggleBtn = document.getElementById('soundToggle');
+        toggleBtn.textContent = '🔇';
+        toggleBtn.classList.add('muted');
+        toggleBtn.title = 'Toggle Sound Effects On';
+      } else {
+        setTimeout(() => soundManager.play('success'), 800);
+      }
+
+      // Form handler
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        soundManager.play('click');
+        
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const message = document.getElementById('userMessage').value.trim();
+        const formMsg = document.getElementById('form-msg');
+        
+        if (name && email && message) {
+          soundManager.play('success');
+          formMsg.innerHTML = `✅ <strong>Thank you ${name}!</strong><br>Your message has been sent successfully! 🎉`;
+          formMsg.className = 'quiz-result correct';
+          this.reset();
+        } else {
+          soundManager.play('wrong');
+          formMsg.innerHTML = '❌ Please fill all fields!';
+          formMsg.className = 'quiz-result incorrect';
+        }
+        
+        setTimeout(() => {
+          formMsg.innerHTML = '';
+          formMsg.className = '';
+        }, 4000);
+      });
+    });
+
+    // ✅ Quiz Functions
+    function checkAnswer(correctAns, clickedBtn, resultId, groupId) {
+      soundManager.play('click');
+      const result = document.getElementById(resultId);
+      const group = document.getElementById(groupId);
+      const buttons = group.querySelectorAll('button:not(.reset-btn)');
+      
+      buttons.forEach(btn => btn.disabled = true);
+      group.querySelector('.reset-btn').style.display = 'block';
+      
+      if (correctAns === 'h1' || correctAns === 'color' || correctAns === 'let') {
+        soundManager.play('correct');
+        result.innerHTML = '🎉 <strong>Correct!</strong> 🏆<br>Great job!';
+        result.className = 'quiz-result correct';
+        clickedBtn.style.background = 'linear-gradient(45deg, #10B981, #059669)';
+        clickedBtn.style.transform = 'scale(1.05)';
+      } else {
+        soundManager.play('wrong');
+        const correctDisplay = getCorrectAnswerDisplay(resultId);
+        result.innerHTML = `❌ <strong>Incorrect!</strong><br>Correct answer: <code>${correctDisplay}</code>`;
+        result.className = 'quiz-result incorrect';
+      }
+    }
+
+    function getCorrectAnswerDisplay(resultId) {
+      if (resultId.includes('1')) return '&lt;h1&gt;';
+      if (resultId.includes('2')) return 'color';
+      return 'let';
+    }
+
+    function resetQuizQuestion(groupId) {
+      soundManager.play('click');
+      const group = document.getElementById(groupId);
+      const result = group.querySelector('.quiz-result');
+      const buttons = group.querySelectorAll('button:not(.reset-btn)');
+      const resetBtn = group.querySelector('.reset-btn');
+      
+      result.innerHTML = '';
+      result.className = '';
+      buttons.forEach(btn => {
+        btn.disabled = false;
+        btn.style.background = '';
+        btn.style.transform = '';
+      });
+      resetBtn.style.display = 'none';
+    }
+
+    function resetAllQuiz() {
+      soundManager.play('click');
+      document.querySelectorAll('.quiz-group').forEach(group => {
+        const result = group.querySelector('.quiz-result');
+        const buttons = group.querySelectorAll('button:not(.reset-btn)');
+        const resetBtn = group.querySelector('.reset-btn');
+        
+        result.innerHTML = '';
+        result.className = '';
+        buttons.forEach(btn => {
+          btn.disabled = false;
+          btn.style.background = '';
+          btn.style.transform = '';
+        });
+        resetBtn.style.display = 'none';
+      });
+    }
+
+    // Navigation with smooth scroll & active states
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        soundManager.play('click');
+        const targetId = this.getAttribute('href').substring(1);
+        document.getElementById(targetId).scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      });
+    });
+
+    // Active nav link on scroll (FIXED SYNTAX ERROR!)
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav a');
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (scrollY >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Button hover sounds
+    document.querySelectorAll('button:not(#soundToggle)').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        if (soundManager.isEnabled) {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.value = 1000;
+          osc.type = 'sine';
+          
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+          
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.05);
+        }
+      });
+    });
+
+    console.log('✅ Web Craft Fully Loaded! 🎵 Dark Mode & Audio Working!');
+  </script>
+</body>
+</html>
